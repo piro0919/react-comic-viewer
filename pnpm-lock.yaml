@@ -58,7 +58,7 @@ importers:
         specifier: ^31.3.0
         version: 31.3.0
       next:
-        specifier: ^16.5.2
+        specifier: ^16.5.3
         version: 16.5.3(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       preact:
         specifier: ^11.3.0
