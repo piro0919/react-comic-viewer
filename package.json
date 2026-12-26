@@ -10,7 +10,7 @@
   },
   "description": "Comic viewer and manga viewer component for React",
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@piro0919/biome-config": "github:piro0919/biome-config#v1.1.0",
     "@r2wc/react-to-web-component": "^2.1.1",
     "@testing-library/jest-dom": "7.0.1",
