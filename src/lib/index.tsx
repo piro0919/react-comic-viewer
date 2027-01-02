@@ -439,6 +439,9 @@ export function ComicViewer({
     onSwipedLeft: isZoomed ? undefined : isRtl ? goPrev : goNext,
     onSwipedRight: isZoomed ? undefined : isRtl ? goNext : goPrev,
     onTap: ({ event }) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("button, input, aside, [role='dialog']")) return;
+
       const now = Date.now();
       const touch = (event as TouchEvent).changedTouches?.[0];
       const clientX = touch?.clientX ?? (event as MouseEvent).clientX;
