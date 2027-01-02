@@ -371,6 +371,19 @@ describe("accessible names", () => {
     expect(screen.getByRole("slider", { name: "Page" })).toBeInTheDocument();
   });
 
+  it("keeps the page slider open when Move is tapped on a touch device", () => {
+    render(<ComicViewer pages={PAGES} />);
+    const moveButton = screen.getByRole("button", { name: "Move" });
+    fireEvent.touchStart(moveButton, {
+      touches: [{ clientX: 10, clientY: 10 }],
+    });
+    fireEvent.touchEnd(moveButton, {
+      changedTouches: [{ clientX: 10, clientY: 10 }],
+    });
+    fireEvent.click(moveButton);
+    expect(screen.getByRole("slider", { name: "Page" })).toBeInTheDocument();
+  });
+
   it("takes them from the text prop", async () => {
     const user = userEvent.setup();
     render(
